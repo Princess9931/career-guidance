@@ -1,23 +1,6 @@
 {
-  "version": 2,
-  "builds": [
-    {
-      "src": "api/index.py",
-      "use": "@vercel/python"
-    }
-  ],
-  "routes": [
-    {
-      "src": "/api/(.*)",
-      "dest": "api/index.py"
-    },
-    {
-      "src": "/finalprofile/(.*)",
-      "dest": "/finalprofile/$1"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/$1"
-    }
-  ]
+    "rewrites": [
+          { "source": "/api/(.*)", "destination": "api/index.py" },
+          { "source": "/(.*)", "destination": "api/index.py" }
+    ]
 }
